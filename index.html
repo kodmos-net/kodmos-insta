@@ -40,6 +40,32 @@ html,body{background:#000;color:#F5F5F5;font:14px/1.35 -apple-system,BlinkMacSys
 .dots{display:flex;gap:5px;justify-content:flex-end;margin-top:5px}
 .dots i{width:6px;height:6px;border-radius:50%;background:#3A3A3A}
 .dots i.on{background:#F5F5F5}
+.grid div{cursor:pointer;position:relative}
+.grid div b{position:absolute;top:6px;right:6px;width:18px;height:18px}
+.grid div b svg{width:18px;height:18px;fill:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.pv{position:fixed;inset:0;z-index:10;background:#000;overflow-y:auto;display:none}
+.pv.on{display:block}
+.pv .in{max-width:480px;margin:0 auto;padding-bottom:40px}
+.pv .hd{display:flex;align-items:center;gap:10px;height:56px;padding:0 12px;position:sticky;top:0;background:#000;z-index:2}
+.pv .hd img{width:32px;height:32px;border-radius:50%}
+.pv .hd b{font-weight:600;flex:1}
+.pv .hd button{background:none;border:0;color:#F5F5F5;font-size:30px;line-height:1;width:40px;height:40px;cursor:pointer}
+.sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;position:relative}
+.sl::-webkit-scrollbar{display:none}
+.sl img{flex:none;width:100%;aspect-ratio:3/4;object-fit:cover;scroll-snap-align:start;display:block;background:#121212}
+.wrap{position:relative}
+.cnt{position:absolute;top:12px;right:12px;background:rgba(20,20,20,.7);color:#fff;font-size:12px;font-weight:600;padding:4px 9px;border-radius:12px}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#111;font-size:18px;cursor:pointer;display:none}
+@media (hover:hover){.arr{display:block}}
+.arr.l{left:10px}.arr.r{right:10px}
+.ic{display:flex;align-items:center;gap:16px;padding:10px 14px;position:relative}
+.ic svg{width:25px;height:25px;stroke:#F5F5F5;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic .pd{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:4px}
+.ic .pd i{width:6px;height:6px;border-radius:50%;background:#3A3A3A}.ic .pd i.on{background:#3897F0}
+.cap{padding:0 14px;white-space:pre-line;font-size:14px;line-height:1.45}
+.cap b{font-weight:600;margin-right:6px}
+.nav{display:flex;justify-content:space-between;padding:18px 14px 0;color:#A8A8A8;font-size:13px}
+.nav span{cursor:pointer}
 </style><script defer src="https://kodmos.net/k.js"></script></head>
 <body><div class="app">
 <div class="top">
@@ -73,8 +99,15 @@ html,body{background:#000;color:#F5F5F5;font:14px/1.35 -apple-system,BlinkMacSys
   <button id="add">Добавить один пост</button>
   <div class="st"><span id="lbl">43 поста</span><div class="dots"><i class="on"></i><i></i><i></i></div></div>
 </div></div>
+<div class="pv" id="pv"><div class="in">
+<div class="hd"><img src="ava.jpg" alt=""><b>kodmos.studio</b><button id="x" aria-label="Закрыть">&times;</button></div>
+<div class="wrap"><div class="sl" id="sl"></div><div class="cnt" id="pc"></div><button class="arr l" id="al">&lsaquo;</button><button class="arr r" id="ar">&rsaquo;</button></div>
+<div class="ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3.2-6.4L21 4l-1.2 4.4A8 8 0 0 1 20 12z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><div class="pd" id="pd"></div></div>
+<div class="cap" id="cap"></div>
+<div class="nav"><span id="pn">&larr; новее</span><span id="pp">старше &rarr;</span></div>
+</div></div>
 <script>
-const BASE = 43, MAX = 45, V = 7;
+const BASE = 43, MAX = 45, V = 8;
 let n = BASE;
 const grid = document.getElementById('grid');
 function word(k){const a=k%10,b=k%100;return (b>10&&b<20)?'постов':a===1?'пост':(a>=2&&a<=4)?'поста':'постов'}
@@ -83,7 +116,8 @@ function draw(fresh){
   for (let k = n; k >= 1; k--) {
     const d = document.createElement('div');
     if (fresh && k === n) d.className = 'new';
-    d.innerHTML = `<img src="p/${k}.jpg?v=${V}" alt="" loading="${k > n - 15 ? 'eager' : 'lazy'}" decoding="async">`;
+    d.dataset.k = k;
+    d.innerHTML = ((P[k] && P[k].c > 1) ? `<b>${C1}</b>` : '') + `<img src="p/${k}.jpg?v=${V}" alt="" loading="${k > n - 15 ? 'eager' : 'lazy'}" decoding="async">`;
     grid.appendChild(d);
   }
   document.getElementById('cnt').textContent = n;
@@ -93,6 +127,41 @@ function draw(fresh){
 }
 document.getElementById('add').onclick = () => { const up = n < MAX; n = up ? n + 1 : BASE; draw(up); };
 for (let k = 1; k <= MAX; k++) { const i = new Image(); i.src = `p/${k}.jpg?v=${V}`; }
-draw(false);
+
+const C1 = '<svg viewBox="0 0 24 24"><path d="M6 2h12a2 2 0 0 1 2 2v12h-2V4H6zM2 8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></svg>';
+let P = {}, cur = 0;
+fetch(`posts.json?v=${V}`).then(r => r.json()).then(j => { P = j; draw(false); }).catch(() => draw(false));
+const pv = document.getElementById('pv'), sl = document.getElementById('sl');
+function esc(t){return t.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function open_(k){
+  const d = P[k] || {c: 1, t: ''}; cur = k;
+  let h = `<img src="p/${k}.jpg?v=${V}" alt="">`;
+  for (let i = 2; i <= d.c; i++) h += `<img src="c/${k}/${i}.jpg?v=${V}" alt="" loading="lazy">`;
+  sl.innerHTML = h; sl.scrollLeft = 0;
+  document.getElementById('pd').innerHTML = d.c > 1 ? Array.from({length: d.c}, (_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('') : '';
+  document.getElementById('cap').innerHTML = `<b>kodmos.studio</b>${esc(d.t)}`;
+  document.getElementById('pn').style.visibility = k < n ? 'visible' : 'hidden';
+  document.getElementById('pp').style.visibility = k > 1 ? 'visible' : 'hidden';
+  pos(); pv.classList.add('on'); pv.scrollTop = 0; document.body.style.overflow = 'hidden';
+}
+function pos(){
+  const d = P[cur] || {c: 1}, i = Math.round(sl.scrollLeft / sl.clientWidth);
+  document.getElementById('pc').textContent = `${i + 1}/${d.c}`;
+  document.getElementById('pc').style.display = d.c > 1 ? '' : 'none';
+  document.querySelectorAll('#pd i').forEach((e, j) => e.classList.toggle('on', j === i));
+  document.getElementById('al').style.visibility = i > 0 ? 'visible' : 'hidden';
+  document.getElementById('ar').style.visibility = i < d.c - 1 ? 'visible' : 'hidden';
+}
+sl.addEventListener('scroll', pos, {passive: true});
+document.getElementById('al').onclick = () => sl.scrollBy({left: -sl.clientWidth, behavior: 'smooth'});
+document.getElementById('ar').onclick = () => sl.scrollBy({left: sl.clientWidth, behavior: 'smooth'});
+document.getElementById('x').onclick = () => { pv.classList.remove('on'); document.body.style.overflow = ''; };
+document.getElementById('pn').onclick = () => open_(cur + 1);
+document.getElementById('pp').onclick = () => open_(cur - 1);
+document.addEventListener('keydown', e => { if (!pv.classList.contains('on')) return;
+  if (e.key === 'Escape') document.getElementById('x').click();
+  if (e.key === 'ArrowRight') document.getElementById('ar').click();
+  if (e.key === 'ArrowLeft') document.getElementById('al').click(); });
+grid.addEventListener('click', e => { const d = e.target.closest('[data-k]'); if (d) open_(+d.dataset.k); });
 </script>
 </body></html>
