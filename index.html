@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>kodmos.studio: стена постов</title>
+<meta name="theme-color" content="#000000">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;color:#F5F5F5;font:14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.app{max-width:480px;margin:0 auto;min-height:100vh;background:#000;padding-bottom:110px}
+.top{position:sticky;top:0;z-index:5;background:#000;display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 16px}
+.top b{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.top svg{width:24px;height:24px;stroke:#F5F5F5;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.head{display:flex;align-items:center;gap:22px;padding:6px 16px 0}
+.ava{width:86px;height:86px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#FFB547,#FF4D6D,#7C6CFF);flex:none}
+.ava img{width:100%;height:100%;border-radius:50%;border:3px solid #000;display:block;object-fit:cover}
+.stats{flex:1;display:flex;justify-content:space-around;text-align:center}
+.stats b{display:block;font-size:17px;font-weight:700}
+.stats span{font-size:13px;color:#F5F5F5}
+.bio{padding:12px 16px 0}
+.bio b{font-weight:600}
+.bio .cat{color:#A8A8A8}
+.bio a{color:#E0F1FF;text-decoration:none;font-weight:600}
+.btns{display:flex;gap:6px;padding:14px 16px 0}
+.btns div{flex:1;height:32px;border-radius:8px;background:#262626;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+.tabs{display:flex;margin-top:14px;border-bottom:1px solid #262626}
+.tabs i{flex:1;height:44px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid transparent}
+.tabs i.on{border-bottom-color:#F5F5F5}
+.tabs svg{width:24px;height:24px;stroke:#F5F5F5;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs i:not(.on) svg{stroke:#737373}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.grid div{aspect-ratio:3/4;background:#121212;overflow:hidden}
+.grid img{width:100%;height:100%;object-fit:cover;display:block}
+.grid div.new{animation:pop .45s ease}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.92) 30%)}
+.bar .in{max-width:448px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.bar button{flex:1;height:48px;border:0;border-radius:12px;font:600 16px/1 inherit;font-family:inherit;color:#fff;background:linear-gradient(90deg,#FF4D6D,#7C6CFF);cursor:pointer}
+.bar button:active{transform:scale(.98)}
+.bar .st{font-size:13px;color:#A8A8A8;white-space:nowrap;min-width:84px;text-align:right}
+.dots{display:flex;gap:5px;justify-content:flex-end;margin-top:5px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#3A3A3A}
+.dots i.on{background:#F5F5F5}
+</style><script defer src="https://kodmos.net/k.js"></script></head>
+<body><div class="app">
+<div class="top">
+  <b>kodmos.studio</b>
+  <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</div>
+<div class="head">
+  <div class="ava"><img src="ava.jpg" alt=""></div>
+  <div class="stats">
+    <div><b id="cnt">43</b><span>публикации</span></div>
+    <div><b>1 204</b><span>подписчика</span></div>
+    <div><b>186</b><span>подписки</span></div>
+  </div>
+</div>
+<div class="bio">
+  <b>Kodmos</b><br>
+  <span class="cat">Студия веб-разработки</span><br>
+  Сайты, запись и ассистенты для малого бизнеса.<br>
+  Отвечаем клиентам даже ночью.<br>
+  <a href="https://kodmos.net">kodmos.net</a>
+</div>
+<div class="btns"><div>Подписаться</div><div>Написать</div><div style="flex:none;width:34px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#F5F5F5" stroke-width="2" stroke-linecap="round"><path d="M9 12h6M12 9v6"/></svg></div></div>
+<div class="tabs">
+  <i class="on"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 9.2h17M3.5 14.8h17M9.2 3.5v17M14.8 3.5v17"/></svg></i>
+  <i><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></i>
+  <i><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5"/><path d="M5 20c1.2-3.6 4-5 7-5s5.8 1.4 7 5"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg></i>
+</div>
+<div class="grid" id="grid"></div>
+</div>
+<div class="bar"><div class="in">
+  <button id="add">Добавить один пост</button>
+  <div class="st"><span id="lbl">43 поста</span><div class="dots"><i class="on"></i><i></i><i></i></div></div>
+</div></div>
+<script>
+const BASE = 43, MAX = 45, V = 2;
+let n = BASE;
+const grid = document.getElementById('grid');
+function word(k){const a=k%10,b=k%100;return (b>10&&b<20)?'постов':a===1?'пост':(a>=2&&a<=4)?'поста':'постов'}
+function draw(fresh){
+  grid.innerHTML = '';
+  for (let k = n; k >= 1; k--) {
+    const d = document.createElement('div');
+    if (fresh && k === n) d.className = 'new';
+    d.innerHTML = `<img src="p/${k}.jpg?v=${V}" alt="" loading="${k > n - 15 ? 'eager' : 'lazy'}" decoding="async">`;
+    grid.appendChild(d);
+  }
+  document.getElementById('cnt').textContent = n;
+  document.getElementById('lbl').textContent = n + ' ' + word(n);
+  document.querySelectorAll('.dots i').forEach((e, i) => e.classList.toggle('on', i === n - BASE));
+  document.getElementById('add').textContent = n < MAX ? 'Добавить один пост' : 'Сбросить';
+}
+document.getElementById('add').onclick = () => { const up = n < MAX; n = up ? n + 1 : BASE; draw(up); };
+for (let k = 1; k <= MAX; k++) { const i = new Image(); i.src = `p/${k}.jpg?v=${V}`; }
+draw(false);
+</script>
+</body></html>
